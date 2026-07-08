@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Learnix
 
-## Getting Started
+Learnix is a learning platform built with Next.js 14. It uses the App Router, TypeScript, Tailwind CSS, and MongoDB (via Mongoose) to deliver a modern, type-safe full-stack experience.
 
-First, run the development server:
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) 18.17 or later
+- [npm](https://www.npmjs.com/) (included with Node.js)
+- A [MongoDB](https://www.mongodb.com/) database (local or [MongoDB Atlas](https://www.mongodb.com/atlas))
+
+## Installation
+
+1. Clone the repository and navigate into the project directory:
+
+   ```bash
+   git clone <repository-url>
+   cd Learnix
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+## Environment Variable Setup
+
+1. Copy the example environment file:
+
+   ```bash
+   cp .env.local.example .env.local
+   ```
+
+   On Windows (PowerShell):
+
+   ```powershell
+   Copy-Item .env.local.example .env.local
+   ```
+
+2. Fill in the values in `.env.local`:
+
+   | Variable           | Description                                      |
+   | ------------------ | ------------------------------------------------ |
+   | `MONGODB_URI`      | MongoDB connection string                        |
+   | `YOUTUBE_API_KEY`  | YouTube Data API key for video content           |
+   | `GEMINI_API_KEY`   | Google Gemini API key for AI features            |
+   | `NEXTAUTH_SECRET`  | Secret used to sign NextAuth.js session tokens   |
+
+   `.env.local` is gitignored and should never be committed.
+
+## Running the Development Server
+
+Start the dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other useful commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # Production build
+npm run start   # Run production server
+npm run lint    # Run ESLint
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+/app          # Next.js App Router pages and layouts
+/components   # Reusable React components
+/lib          # Shared utilities (e.g. database connection)
+/models       # Mongoose schemas and models
+/types        # Shared TypeScript type definitions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Planned Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- User authentication and session management
+- YouTube video integration for course content
+- AI-powered learning assistance with Gemini
+- Course creation and progress tracking
+- Personalized learning recommendations
