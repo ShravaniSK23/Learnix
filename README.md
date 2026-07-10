@@ -11,42 +11,36 @@ Learnix is a learning platform built with Next.js 14. It uses the App Router, Ty
 ## Installation
 
 1. Clone the repository and navigate into the project directory:
-
-   ```bash
+  ```bash
    git clone <repository-url>
    cd Learnix
-   ```
-
+  ```
 2. Install dependencies:
-
-   ```bash
+  ```bash
    npm install
-   ```
+  ```
+
+
 
 ## Environment Variable Setup
 
 1. Copy the example environment file:
-
-   ```bash
+  ```bash
    cp .env.local.example .env.local
-   ```
-
+  ```
    On Windows (PowerShell):
-
-   ```powershell
-   Copy-Item .env.local.example .env.local
-   ```
-
 2. Fill in the values in `.env.local`:
 
-   | Variable           | Description                                      |
-   | ------------------ | ------------------------------------------------ |
-   | `MONGODB_URI`      | MongoDB connection string                        |
-   | `YOUTUBE_API_KEY`  | YouTube Data API key for video content           |
-   | `GEMINI_API_KEY`   | Google Gemini API key for AI features            |
-   | `NEXTAUTH_SECRET`  | Secret used to sign NextAuth.js session tokens   |
+  | Variable          | Description                                    |
+  | ----------------- | ---------------------------------------------- |
+  | `MONGODB_URI`     | MongoDB connection string                      |
+  | `YOUTUBE_API_KEY` | YouTube Data API key for video content         |
+  | `GROQ_API_KEY`    | Groq API key for AI features                   |
+  | `NEXTAUTH_SECRET` | Secret used to sign NextAuth.js session tokens |
 
    `.env.local` is gitignored and should never be committed.
+
+
 
 ## Running the Development Server
 
@@ -66,6 +60,8 @@ npm run start   # Run production server
 npm run lint    # Run ESLint
 ```
 
+
+
 ## Project Structure
 
 ```
@@ -76,10 +72,13 @@ npm run lint    # Run ESLint
 /types        # Shared TypeScript type definitions
 ```
 
+
+
 ## Planned Features
 
 - User authentication and session management
 - YouTube video integration for course content
-- AI-powered learning assistance with Gemini
+- AI-powered learning assistance with Groq
 - Course creation and progress tracking
 - Personalized learning recommendations
+
