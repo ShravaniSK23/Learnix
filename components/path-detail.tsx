@@ -3,6 +3,8 @@
 import { IModule, IResource, ModuleStatus } from "@/models/LearningPath";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { NoteEditor } from "@/components/NoteEditor";
+
 
 export type SerializedLearningPath = {
   _id: string;
@@ -207,7 +209,19 @@ export function PathDetail({ path: initialPath }: PathDetailProps) {
                       : "Mark as complete"}
                   </button>
                 ) : null}
+
+                {/* Module Notes Section */}
+                <div className="mt-6 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+                  <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    Module Notes
+                  </h3>
+                  <NoteEditor moduleId={module.moduleId} learningPathId={path._id} />
+                </div>
               </div>
+
             </details>
           ))}
         </div>
