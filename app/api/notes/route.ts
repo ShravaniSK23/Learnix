@@ -3,6 +3,7 @@ import { Types } from "mongoose";
 import { auth } from "@/auth";
 import { connectMongoDB } from "@/lib/mongodb";
 import Note from "@/models/Note";
+import LearningPath from "@/models/LearningPath";
 
 export async function GET(request: Request) {
   try {
@@ -31,6 +32,31 @@ export async function GET(request: Request) {
     }
 
     await connectMongoDB();
+
+    const learningPath = await LearningPath.findById(learningPathId);
+    if (!learningPath) {
+      return NextResponse.json(
+        { error: "Learning path not found." },
+        { status: 404 }
+      );
+    }
+
+    if (learningPath.userId.toString() !== session.user.id) {
+      return NextResponse.json(
+        { error: "Forbidden." },
+        { status: 403 }
+      );
+    }
+
+    const moduleExists = learningPath.modules.some(
+      (m) => m.moduleId === moduleId
+    );
+    if (!moduleExists) {
+      return NextResponse.json(
+        { error: "Module not found." },
+        { status: 404 }
+      );
+    }
 
     const note = await Note.findOne({
       userId: new Types.ObjectId(session.user.id),
@@ -74,6 +100,31 @@ export async function PATCH(request: Request) {
     }
 
     await connectMongoDB();
+
+    const learningPath = await LearningPath.findById(learningPathId);
+    if (!learningPath) {
+      return NextResponse.json(
+        { error: "Learning path not found." },
+        { status: 404 }
+      );
+    }
+
+    if (learningPath.userId.toString() !== session.user.id) {
+      return NextResponse.json(
+        { error: "Forbidden." },
+        { status: 403 }
+      );
+    }
+
+    const moduleExists = learningPath.modules.some(
+      (m) => m.moduleId === moduleId
+    );
+    if (!moduleExists) {
+      return NextResponse.json(
+        { error: "Module not found." },
+        { status: 404 }
+      );
+    }
 
     // Use findOneAndUpdate with upsert to prevent unique constraint failures
     const updatedNote = await Note.findOneAndUpdate(
