@@ -4,6 +4,15 @@ import { auth } from "@/auth";
 import { connectMongoDB } from "@/lib/mongodb";
 import Note from "@/models/Note";
 import LearningPath from "@/models/LearningPath";
+import { z } from "zod";
+
+const patchNoteSchema = z.object({
+  learningPathId: z.string().trim().refine(val => Types.ObjectId.isValid(val), {
+    message: "Invalid learningPathId format.",
+  }),
+  moduleId: z.string().trim().min(1, "Module ID is required."),
+  content: z.string(),
+});
 
 export async function GET(request: Request) {
   try {
@@ -82,22 +91,23 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
     }
 
-    const body = await request.json();
-    const { learningPathId, moduleId, content } = body;
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+    }
 
-    if (!learningPathId || !moduleId || content === undefined) {
+    const result = patchNoteSchema.safeParse(body);
+    if (!result.success) {
+      const errorMsg = result.error.issues.map(err => `${err.path.join(".")}: ${err.message}`).join(", ");
       return NextResponse.json(
-        { error: "learningPathId, moduleId, and content are required." },
+        { error: `Validation failed: ${errorMsg}` },
         { status: 400 }
       );
     }
 
-    if (!Types.ObjectId.isValid(learningPathId)) {
-      return NextResponse.json(
-        { error: "Invalid learningPathId." },
-        { status: 400 }
-      );
-    }
+    const { learningPathId, moduleId, content } = result.data;
 
     await connectMongoDB();
 

@@ -6,12 +6,13 @@ import { generateLearningPlan } from "@/lib/generate-plan";
 import { searchYouTubeVideos } from "@/lib/youtube-search";
 import { connectMongoDB } from "@/lib/mongodb";
 import LearningPath, { IModule, IResource } from "@/models/LearningPath";
+import { z } from "zod";
 
-interface GenerateFullPathRequest {
-  topic?: string;
-  pace?: string;
-  hoursAvailablePerDay?: number;
-}
+const generateFullPathSchema = z.object({
+  topic: z.string().trim().min(1, "Topic must be a non-empty string."),
+  pace: z.string().trim().min(1, "Pace must be a non-empty string."),
+  hoursAvailablePerDay: z.number().positive("Hours available per day must be a positive number."),
+});
 
 function calculateTargetCompletionDate(
   totalEstimatedHours: number,
@@ -61,17 +62,23 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
     }
 
-    const body = (await request.json()) as GenerateFullPathRequest;
-    const topic = String(body.topic ?? "").trim();
-    const pace = String(body.pace ?? "").trim();
-    const hoursAvailablePerDay = Number(body.hoursAvailablePerDay);
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+    }
 
-    if (!topic || !pace || !Number.isFinite(hoursAvailablePerDay) || hoursAvailablePerDay <= 0) {
+    const result = generateFullPathSchema.safeParse(body);
+    if (!result.success) {
+      const errorMsg = result.error.issues.map(err => `${err.path.join(".")}: ${err.message}`).join(", ");
       return NextResponse.json(
-        { error: "topic, pace, and hoursAvailablePerDay are required." },
+        { error: `Validation failed: ${errorMsg}` },
         { status: 400 }
       );
     }
+
+    const { topic, pace, hoursAvailablePerDay } = result.data;
 
     let plan;
 
