@@ -36,12 +36,15 @@ Requirements:
 - searchQueries must contain 2-3 specific YouTube search phrases per module that would help find good tutorial videos
 - Return ONLY the JSON object, nothing else`;
 
-function stripMarkdownFences(text: string): string {
-  return text
+function extractJson(text: string): string {
+  const trimmed = text
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/, "")
     .trim();
+
+  const jsonMatch = trimmed.match(/\{[\s\S]*\}/);
+  return jsonMatch ? jsonMatch[0] : trimmed;
 }
 
 function buildUserPrompt(topic: string, pace: string, hoursAvailablePerDay: number): string {
@@ -63,20 +66,42 @@ export async function generateLearningPlan(
 
   const groq = new Groq({ apiKey });
 
-  const completion = await groq.chat.completions.create({
-    model: "llama-3.3-70b-versatile",
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: buildUserPrompt(topic, pace, hoursAvailablePerDay) },
-    ],
-  });
+  const modelsToTry = [
+    "groq/compound",
+    "qwen/qwen3.8-27b",
+    "groq/compound-mini",
+    "openai/gpt-oss-120b",
+  ];
 
-  const rawText = completion.choices[0]?.message?.content;
+  let lastError: Error | null = null;
 
-  if (!rawText) {
-    throw new Error("Failed to generate a learning plan.");
+  for (const model of modelsToTry) {
+    try {
+      const completion = await groq.chat.completions.create({
+        model,
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: buildUserPrompt(topic, pace, hoursAvailablePerDay) },
+        ],
+      });
+
+      const rawText = completion.choices[0]?.message?.content;
+      if (!rawText) {
+        continue;
+      }
+
+      const jsonStr = extractJson(rawText);
+      const parsed = JSON.parse(jsonStr) as GeneratedPlan;
+
+      if (parsed && Array.isArray(parsed.modules) && parsed.modules.length > 0) {
+        return parsed;
+      }
+    } catch (err: any) {
+      console.warn(`[generateLearningPlan] Model ${model} failed:`, err?.message || err);
+      lastError = err instanceof Error ? err : new Error(String(err));
+    }
   }
 
-  return JSON.parse(stripMarkdownFences(rawText)) as GeneratedPlan;
+  throw lastError || new Error("Failed to generate a learning plan with available AI models.");
 }
+

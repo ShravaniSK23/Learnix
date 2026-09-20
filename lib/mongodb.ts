@@ -1,4 +1,12 @@
 import mongoose from "mongoose";
+import dns from "dns";
+
+// Force reliable DNS resolvers for SRV record resolution (prevents ECONNREFUSED querySrv on Windows)
+try {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch (e) {
+  console.warn("Could not set custom DNS servers:", e);
+}
 
 const MONGODB_URI = process.env.MONGODB_URI;
 

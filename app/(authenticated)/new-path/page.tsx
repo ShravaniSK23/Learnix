@@ -16,10 +16,10 @@ const PACE_OPTIONS = [
 ] as const;
 
 const inputClassName =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none transition focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:focus:border-zinc-500 dark:focus:ring-zinc-800";
+  "w-full rounded-xl border border-zinc-300/80 bg-zinc-50/50 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700/80 dark:bg-zinc-950/50 dark:text-zinc-50 dark:focus:border-indigo-400 dark:focus:bg-zinc-950 dark:focus:ring-indigo-400/20";
 
 const labelClassName =
-  "mb-1.5 block text-sm font-medium text-zinc-700 dark:text-zinc-300";
+  "mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300";
 
 export default function NewPathPage() {
   const router = useRouter();
@@ -75,14 +75,18 @@ export default function NewPathPage() {
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-12">
       <div className="w-full max-w-lg">
-        <div className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="rounded-3xl border border-zinc-200/80 bg-white p-8 shadow-sm dark:border-zinc-800/80 dark:bg-zinc-900/90 backdrop-blur-sm">
           <div className="mb-8 text-center">
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
               Create a learning path
             </h1>
             <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-              Tell us what you want to learn and we&apos;ll build a personalized
-              plan with curated videos.
+              Tell us what you want to learn and we&apos;ll build a structured module plan with hand-curated tutorial videos.
             </p>
           </div>
 
@@ -98,7 +102,7 @@ export default function NewPathPage() {
                 required
                 disabled={loading}
                 className={inputClassName}
-                placeholder="e.g. React, Python, UI Design"
+                placeholder="e.g. React 19, Python Data Science, UI/UX Systems"
               />
             </div>
 
@@ -115,7 +119,7 @@ export default function NewPathPage() {
                 className={inputClassName}
               >
                 <option value="" disabled>
-                  Select your pace
+                  Select your learning pace
                 </option>
                 {PACE_OPTIONS.map((option) => (
                   <option key={option.label} value={option.label}>
@@ -126,41 +130,40 @@ export default function NewPathPage() {
             </div>
 
             {loading ? (
-              <div className="rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-zinc-700 dark:bg-zinc-950">
+              <div className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 dark:border-indigo-900/40 dark:bg-indigo-950/30">
                 <div className="flex items-center gap-3">
-                  <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-zinc-300 border-t-zinc-900 dark:border-zinc-600 dark:border-t-zinc-100" />
-                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    Generating your learning path...
+                  <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-indigo-400 border-t-indigo-700 dark:border-indigo-600 dark:border-t-indigo-200" />
+                  <p className="text-sm font-semibold text-indigo-950 dark:text-indigo-200">
+                    AI is designing your curriculum...
                   </p>
                 </div>
-                <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-                  This usually takes 10-20 seconds while we plan modules and find
-                  videos.
+                <p className="mt-2 text-xs text-indigo-700/80 dark:text-indigo-300/80">
+                  Structuring module topics, estimating study hours, and matching hand-curated YouTube video tutorials.
                 </p>
               </div>
             ) : null}
 
             {error ? (
-              <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-950/40 dark:text-red-400">
+              <div className="rounded-xl border border-red-200/80 bg-red-50/80 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400">
                 {error}
-              </p>
+              </div>
             ) : null}
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+              className="w-full rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
-              {loading ? "Generating your learning path..." : "Generate path"}
+              {loading ? "Generating your path..." : "Generate path"}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-zinc-600 dark:text-zinc-400">
             <Link
               href="/paths"
-              className="font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+              className="font-semibold text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
             >
-              Back to paths
+              &larr; Back to paths
             </Link>
           </p>
         </div>

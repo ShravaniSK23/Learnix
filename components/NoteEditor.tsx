@@ -129,19 +129,19 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
 
   if (!mounted) {
     return (
-      <div className="animate-pulse space-y-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-        <div className="h-8 w-1/3 rounded bg-zinc-200 dark:bg-zinc-800" />
-        <div className="h-28 rounded bg-zinc-200 dark:bg-zinc-800" />
+      <div className="animate-pulse space-y-3 rounded-2xl border border-zinc-200/80 p-4 dark:border-zinc-800/80">
+        <div className="h-8 w-1/3 rounded-lg bg-zinc-200/80 dark:bg-zinc-800/80" />
+        <div className="h-28 rounded-lg bg-zinc-200/80 dark:bg-zinc-800/80" />
       </div>
     );
   }
 
   if (isLoading) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-xl border border-zinc-200 bg-white/50 dark:border-zinc-800 dark:bg-zinc-900/50">
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
+      <div className="flex h-40 items-center justify-center rounded-2xl border border-zinc-200/80 bg-white/50 dark:border-zinc-800/80 dark:bg-zinc-950/40">
+        <div className="flex items-center gap-2 text-xs font-semibold text-zinc-500">
           <svg
-            className="h-4 w-4 animate-spin text-zinc-500"
+            className="h-4 w-4 animate-spin text-indigo-500"
             fill="none"
             viewBox="0 0 24 24"
           >
@@ -159,29 +159,29 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
               d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
             />
           </svg>
-          Loading notes...
+          Loading module notes...
         </div>
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
+    <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800/80 dark:bg-zinc-950/40">
       {/* Formatting Toolbar */}
-      <div className="flex flex-wrap items-center justify-between border-b border-zinc-200 bg-zinc-50/80 p-2 dark:border-zinc-800 dark:bg-zinc-900/80 backdrop-blur-sm">
+      <div className="flex flex-wrap items-center justify-between border-b border-zinc-200/80 bg-zinc-50/80 px-3 py-2 dark:border-zinc-800/80 dark:bg-zinc-900/80 backdrop-blur-sm">
         <div className="flex flex-wrap items-center gap-1">
           {/* Bold */}
           <button
             type="button"
             onClick={() => editor?.chain().focus().toggleBold().run()}
-            className={`rounded p-1.5 transition ${
+            className={`rounded-lg p-1.5 transition ${
               editor?.isActive("bold")
                 ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             }`}
             title="Bold"
           >
-            <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -195,14 +195,14 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
           <button
             type="button"
             onClick={() => editor?.chain().focus().toggleItalic().run()}
-            className={`rounded p-1.5 transition ${
+            className={`rounded-lg p-1.5 transition ${
               editor?.isActive("italic")
                 ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             }`}
             title="Italic"
           >
-            <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -212,20 +212,20 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
             </svg>
           </button>
 
-          <span className="mx-1 h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
+          <span className="mx-1 h-4 w-px bg-zinc-200/80 dark:bg-zinc-800" />
 
           {/* Bullet List */}
           <button
             type="button"
             onClick={() => editor?.chain().focus().toggleBulletList().run()}
-            className={`rounded p-1.5 transition ${
+            className={`rounded-lg p-1.5 transition ${
               editor?.isActive("bulletList")
                 ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             }`}
             title="Bullet List"
           >
-            <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -235,13 +235,13 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
             </svg>
           </button>
 
-          <span className="mx-1 h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
+          <span className="mx-1 h-4 w-px bg-zinc-200/80 dark:bg-zinc-800" />
 
           {/* H1 */}
           <button
             type="button"
             onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}
-            className={`rounded px-2 py-0.5 text-xs font-bold transition ${
+            className={`rounded-lg px-2 py-0.5 text-xs font-bold transition ${
               editor?.isActive("heading", { level: 1 })
                 ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
@@ -255,7 +255,7 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
           <button
             type="button"
             onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}
-            className={`rounded px-2 py-0.5 text-xs font-bold transition ${
+            className={`rounded-lg px-2 py-0.5 text-xs font-bold transition ${
               editor?.isActive("heading", { level: 2 })
                 ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
@@ -269,7 +269,7 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
           <button
             type="button"
             onClick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()}
-            className={`rounded px-2 py-0.5 text-xs font-bold transition ${
+            className={`rounded-lg px-2 py-0.5 text-xs font-bold transition ${
               editor?.isActive("heading", { level: 3 })
                 ? "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white"
                 : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
@@ -281,10 +281,10 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
         </div>
 
         {/* Status Indicator */}
-        <div className="text-xs">
+        <div className="text-xs font-medium">
           {status === "saving" && (
-            <span className="flex items-center gap-1 text-zinc-500">
-              <svg className="h-3 w-3 animate-spin text-zinc-400" fill="none" viewBox="0 0 24 24">
+            <span className="flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
+              <svg className="h-3.5 w-3.5 animate-spin text-zinc-400" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
               </svg>
@@ -292,15 +292,13 @@ export function NoteEditor({ moduleId, learningPathId }: NoteEditorProps) {
             </span>
           )}
           {status === "saved" && (
-            <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-              </svg>
+            <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Saved
             </span>
           )}
           {status === "error" && (
-            <span className="flex items-center gap-1 text-red-600 dark:text-red-400">
+            <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400">
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>

@@ -29,25 +29,29 @@ async function fetchModuleResources(searchQueries: string[]): Promise<IResource[
   const seenUrls = new Set<string>();
 
   for (const query of searchQueries) {
-    const results = await searchYouTubeVideos(query);
+    try {
+      const results = await searchYouTubeVideos(query);
 
-    for (const video of results) {
-      if (seenUrls.has(video.url)) {
-        continue;
+      for (const video of results) {
+        if (seenUrls.has(video.url)) {
+          continue;
+        }
+
+        seenUrls.add(video.url);
+        resources.push({
+          type: "video",
+          url: video.url,
+          title: video.title,
+          duration: video.duration,
+          thumbnail: video.thumbnail,
+        });
+
+        if (resources.length >= 3) {
+          return resources;
+        }
       }
-
-      seenUrls.add(video.url);
-      resources.push({
-        type: "video",
-        url: video.url,
-        title: video.title,
-        duration: video.duration,
-        thumbnail: video.thumbnail,
-      });
-
-      if (resources.length >= 3) {
-        return resources;
-      }
+    } catch (error) {
+      console.warn(`[fetchModuleResources] Warning searching for query "${query}":`, error);
     }
   }
 
@@ -84,9 +88,10 @@ export async function POST(request: Request) {
 
     try {
       plan = await generateLearningPlan(topic, pace, hoursAvailablePerDay);
-    } catch {
+    } catch (planError: any) {
+      console.error("[generate-full-path] generateLearningPlan failed:", planError);
       return NextResponse.json(
-        { error: "Failed to generate a learning plan." },
+        { error: planError?.message || "Failed to generate a learning plan." },
         { status: 500 }
       );
     }
